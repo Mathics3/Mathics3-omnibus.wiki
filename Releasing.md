@@ -46,7 +46,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Release on Github
 
-Goto https://github.com/mathics3/mathics_omnibus/releases/new
+Goto https://github.com/Mathics3/mathics-omnibus/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
