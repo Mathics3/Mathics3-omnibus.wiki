@@ -9,6 +9,10 @@ Update `__version__` in `mathics_omnibus/version.py`.
 
     $ source mathics_omnibus/version.py # to set in POSIX shell
     $ echo $__version__
+
+# Make release branch:
+
+    $ git checkout -b release-$__version__
     $ git commit -m"Get ready for release $__version__" .
 
 
@@ -25,13 +29,13 @@ Update `NEWS.md` from `ChangeLog`.
 
 http://rst.ninjs.org/ can be used for checking the RsT.
 
-# Check package from github
+# Check package from github, then...
 
 Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-	$ pyenv local 3.7.9
-	$ pip install -e git://github.com/mathics3/mathics-omnibus.git#egg=mathics_omnibus
+	$ pyenv local 3.12.6 # or not newerst version
+	$ pip install -e git+https://github.com/mathics3/mathics-omnibus.git#egg=mathics_omnibus
 	$ mathicsscript --version
 	$ mathicsserver --version
 	$ dmathicsscript
@@ -54,7 +58,7 @@ Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
-	$ pip install -e git://github.com/mathics3/mathics_omnibus.git@${__version__}#egg=mathics_omnibus
+	$ pip install -e git+https://github.com/mathics3/mathics_omnibus.git@${__version__}#egg=mathics_omnibus
 	$ mathicsscript --version
 	$ mathicsserver --version
 	$ dmathicsscript
