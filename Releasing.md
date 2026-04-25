@@ -1,8 +1,22 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Get latest sources:](#get-latest-sources)
+- [Change version in mathics_omnibus/version.py](#change-version-in-mathics_omnibusversionpy)
+- [Make release branch:](#make-release-branch)
+- [Update Changes](#update-changes)
+- [Check package from github, then...](#check-package-from-github-then)
+- [Make packages and check](#make-packages-and-check)
+- [Release on Github](#release-on-github)
+- [Upload the release to PyPI](#upload-the-release-to-pypi)
+- [Post-Release](#post-release)
+
+<!-- markdown-toc end -->
 # Get latest sources:
 
     $ git pull
 
-# Change version in mathics/version.py
+# Change version in mathics_omnibus/version.py
 
 Update `__version__` in `mathics_omnibus/version.py`.
 
@@ -34,7 +48,7 @@ http://rst.ninjs.org/ can be used for checking the RsT.
 Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-	$ pyenv local 3.12.6 # or not newerst version
+	$ pyenv local 3.12.6 # or not newest version
 	$ pip install -e git+https://github.com/mathics3/mathics-omnibus.git#egg=mathics_omnibus
 	$ mathicsscript --version
 	$ mathicsserver --version
