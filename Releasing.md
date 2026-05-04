@@ -16,12 +16,12 @@
 
     $ git pull
 
-# Change version in mathics_omnibus/version.py
+# Change version in mathics3_omnibus/version.py
 
-Update `__version__` in `mathics_omnibus/version.py`.
+Update `__version__` in `mathics3_omnibus/version.py`.
 
 
-    $ source mathics_omnibus/version.py # to set in POSIX shell
+    $ source mathics3_omnibus/version.py # to set in POSIX shell
     $ echo $__version__
 
 # Make release branch:
@@ -33,9 +33,22 @@ Update `__version__` in `mathics_omnibus/version.py`.
 # Update Changes
 
     $ make ChangeLog
+    $ head -n 89 ChangeLog | codespell -  # adjust 89 as appropriate
 
-Update `NEWS.md` from `ChangeLog`.
+If ChangeLog has spelling typos, make the corrections and:
 
+    $ cp ChangeLog ChangeLog-spell-corrected
+    $ mv ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog-spell-corrected
+
+If the diff looks like it captures the corrections:
+
+    $ diff -u ChangeLog ChangeLog-spell-corrected > ChangeLog-spell-corrected.diff
+
+
+Update `CHANGES.rst` from `ChangeLog`.
+
+Go over version numbers in screenshots and examples in README.rst
 
     $ make check
     $ git commit --amend .
@@ -43,28 +56,37 @@ Update `NEWS.md` from `ChangeLog`.
 
 http://rst.ninjs.org/ can be used for checking the RsT.
 
+    $ git push  -u origin HEAD # get CI testing going early
+
+# Create GithHub PR and check CI on GitHub.
+
+Create a GitHub pull request. After CI finishes, and PR merged:
+
+    $ git checkout master
+    $ git pull origin HEAD
+
 # Check package from github, then...
 
 Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.12.6 # or not newest version
-	$ pip install -e git+https://github.com/mathics3/mathics-omnibus.git#egg=mathics_omnibus
+	$ pip install -e git+https://github.com/mathics3/mathics3-omnibus.git#egg=mathics3_omnibus
 	$ mathicsscript --version
 	$ mathicsserver --version
 	$ dmathicsscript
 	$ dmathicsserver
-	$ pip uninstall mathics_omnibus
+	$ pip uninstall mathics3_omnibus
 	$ popd
 
 # Make packages and check
 
     $ (cd ./admin-tools && bash ./make-dist.sh)
-	$ twine check dist/Mathics_omnibus-$__version__*
+	$ twine check dist/mathics3_omnibus-$__version__*
 
 # Release on Github
 
-Goto https://github.com/Mathics3/mathics-omnibus/releases/new
+Goto https://github.com/Mathics3/Mathics3-omnibus/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
@@ -72,22 +94,22 @@ Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
-	$ pip install -e git+https://github.com/mathics3/mathics_omnibus.git@${__version__}#egg=mathics_omnibus
+	$ pip install -e git+https://github.com/mathics3/mathics3_omnibus.git@${__version__}#egg=mathics3_omnibus
 	$ mathicsscript --version
 	$ mathicsserver --version
 	$ dmathicsscript
 	$ dmathicsserver
-	$ pip uninstall mathics_omnibus
+	$ pip uninstall mathics3_omnibus
 	$ popd
 
 # Upload the release to PyPI
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/Mathics_omnibus-${__version__}*
+$ twine upload dist/mathics3_omnibus-${__version__}*
 ```
 
-Move uploaded versiosn to `dist/uploaded`.
+Move uploaded versions to `dist/uploaded`.
 
 # Post-Release
 
